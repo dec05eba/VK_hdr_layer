@@ -60,3 +60,9 @@ Set the launch options in the game's Properties → General:
 - Proton games: `ENABLE_HDR_WSI=1 DXVK_HDR=1 %command%`. `DXVK_HDR=1` makes DXVK and vkd3d-proton report HDR support to the game.
 
 Then enable HDR in the game's settings.
+
+Unreal Engine games (executable name ending in `-Win64-Shipping`) can show the HDR option as disabled. DXVK turns off HDR for them if `d3d12.dll` isn't loaded by the time the game creates its DXGI factory (always the case for DX11 games), to avoid a crash in Unreal Engine's DX11 HDR code. Proton-CachyOS can skip this with `DXVK_NO_UE4_WORKAROUND=1`:
+```
+ENABLE_HDR_WSI=1 DXVK_HDR=1 DXVK_NO_UE4_WORKAROUND=1 %command%
+```
+A DX11 Unreal Engine game can crash when HDR is enabled with this.
